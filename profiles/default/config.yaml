@@ -13,6 +13,7 @@ set-threads:
   link_ref: 1
   link_anc_ref: 1
   bwa_index: 1
+  minibwa_index: 1
   samtools_faidx: 1
   ref_chunking: 1
   picard_dict: 1
@@ -51,7 +52,7 @@ set-threads:
   # Mapping
   bwa_aln_merged: 12
   bwa_samse_merged: 1
-  bwa_mem_paired: 12
+  minibwa_map_paired: 12
   bwa_mem_merged: 12
   samtools_merge_collapsed_libs: 2
   samtools_merge_paired_units: 2
@@ -165,7 +166,7 @@ set-resources:
     # mem_mb: "1024M" # Example of how to set memory resources
   link_anc_ref:
     runtime: "5m"
-  bwa_index:
+  minibwa_index:
     runtime: "2h"
   samtools_faidx:
     runtime: "1h"
@@ -235,7 +236,7 @@ set-resources:
     runtime: "3d"
   bwa_samse_merged:
     runtime: "6h"
-  bwa_mem_paired:
+  minibwa_map_paired:
     runtime: "3d"
   bwa_mem_merged:
     runtime: "3d"

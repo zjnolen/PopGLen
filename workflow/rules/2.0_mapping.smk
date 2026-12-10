@@ -52,7 +52,36 @@ rule bwa_samse_merged:
         "v4.0.0/bio/bwa/samse"
 
 
-rule bwa_mem_paired:
+# rule bwa_mem_paired:
+#     """Map trimmed paired reads from modern samples to reference genome"""
+#     input:
+#         reads=expand(
+#             "results/preprocessing/fastp/{{sample}}_{{unit}}_{{lib}}.{read}.{{pairing}}.fastq.gz",
+#             read=["R1", "R2"],
+#         ),
+#         ref="results/ref/{ref}/{ref}.fa",
+#         idx=rules.bwa_index.output,
+#     output:
+#         bam="results/mapping/mapped/{sample}_{unit}_{lib}.{ref}.mem.{pairing}.bam", # Changed from temp. 2026-10-27
+#     log:
+#         "logs/mapping/bwa_mem/{sample}_{unit}_{lib}.{ref}.{pairing}.log",
+#     benchmark:
+#         "benchmarks/mapping/bwa_mem/{sample}_{unit}_{lib}.{ref}.{pairing}.log"
+#     wildcard_constraints:
+#         pairing="paired|uncollapsed",
+#     params:
+#         extra=lambda w: f"-R {get_read_group(w)}",
+#         sorting="samtools",
+#     threads: 12
+#     resources:
+#         runtime="3d",
+#     wrapper:
+#         "v4.0.0/bio/bwa/mem"
+
+
+# TODO: add readgroup
+
+rule minibwa_paired:
     """Map trimmed paired reads from modern samples to reference genome"""
     input:
         reads=expand(
@@ -60,23 +89,28 @@ rule bwa_mem_paired:
             read=["R1", "R2"],
         ),
         ref="results/ref/{ref}/{ref}.fa",
-        idx=rules.bwa_index.output,
+        idx=rules.minibwa_index.output,
     output:
-        bam="results/mapping/mapped/{sample}_{unit}_{lib}.{ref}.mem.{pairing}.bam", # Changed from temp. 2026-10-27
+        bam="results/mapping/mapped/{sample}_{unit}_{lib}.{ref}.mem.{pairing}.bam",
     log:
-        "logs/mapping/bwa_mem/{sample}_{unit}_{lib}.{ref}.{pairing}.log",
+        "logs/mapping/minibwa/{sample}_{unit}_{lib}.{ref}.{pairing}.log",
     benchmark:
-        "benchmarks/mapping/bwa_mem/{sample}_{unit}_{lib}.{ref}.{pairing}.log"
+        "benchmarks/mapping/minibwa/{sample}_{unit}_{lib}.{ref}.{pairing}.log"
+    conda:
+        "../envs/minibwa.yaml"
     wildcard_constraints:
         pairing="paired|uncollapsed",
     params:
         extra=lambda w: f"-R {get_read_group(w)}",
-        sorting="samtools",
     threads: 12
     resources:
         runtime="3d",
-    wrapper:
-        "v4.0.0/bio/bwa/mem"
+    shell:
+        """
+        minibwa map -t {threads} {input.idx} {input.reads} | \
+            samtools sort -T {resources.tmpdir} -@ {threads} \
+            {input.ref} -o {output.bam} - &> {log}
+        """
 
 
 rule bwa_mem_merged:

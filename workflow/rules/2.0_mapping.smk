@@ -79,9 +79,7 @@ rule bwa_samse_merged:
 #         "v4.0.0/bio/bwa/mem"
 
 
-# TODO: add readgroup
-
-rule minibwa_paired:
+rule minibwa_map_paired:
     """Map trimmed paired reads from modern samples to reference genome"""
     input:
         reads=expand(
@@ -101,13 +99,13 @@ rule minibwa_paired:
     wildcard_constraints:
         pairing="paired|uncollapsed",
     params:
-        extra=lambda w: f"-R {get_read_group(w)}",
+        readgroup=lambda w: f"-R {get_read_group(w)}",
     threads: 12
     resources:
         runtime="3d",
     shell:
         """
-        minibwa map -t {threads} {input.idx} {input.reads} | \
+        minibwa map -t {threads} -R {params.readgroup} {input.idx} {input.reads} | \
             samtools sort -T {resources.tmpdir} -@ {threads} \
             {input.ref} -o {output.bam} - &> {log}
         """

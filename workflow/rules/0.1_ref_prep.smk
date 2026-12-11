@@ -71,6 +71,29 @@ rule bwa_index:
         "v4.0.0/bio/bwa/index"
 
 
+rule minibwa_index:
+    """Index reference genome for minibwa (mapping)"""
+    input:
+        "results/ref/{ref}/{ref}.fa",
+    output:
+        idx=multiext(
+            "results/ref/{ref}/{ref}.fa",
+            ".l2b",
+            ".mbw",
+        ),
+    log:
+        "logs/ref/minibwa_index/{ref}.log",
+    threads: 1
+    resources:
+        runtime="2h",
+    benchmark:
+        "benchmarks/ref/minibwa_index/{ref}.log"
+    params:
+        extra="",
+    wrapper:
+        "v9.19.3/bio/minibwa/index"
+
+
 rule samtools_faidx:
     """
     Index reference genome using samtools (fai index used by several tools)

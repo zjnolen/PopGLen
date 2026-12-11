@@ -78,8 +78,8 @@ rule minibwa_index:
     output:
         idx=multiext(
             "results/ref/{ref}/{ref}.fa",
-            l2b=".l2b", 
-            mbw=".mbw",
+            ".l2b",
+            ".mbw",
         ),
     log:
         "logs/ref/minibwa_index/{ref}.log",

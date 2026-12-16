@@ -147,7 +147,7 @@ params:
     minind_dataset: 0.75 # as a proportion of N
     minind_pop: 0.5 # as a proportion of N
     rmtrans: true
-    extra: "-C 50" # goes to all ANGSD runs
+    extra: "-baq 1" # goes to all ANGSD runs
     extra_saf: "" # goes to all -doSaf runs
     extra_beagle: "" # goes to all -doGlf 2 runs
     domajorminor: 1 # Currently only compatible with values 1, 2, 4, 5

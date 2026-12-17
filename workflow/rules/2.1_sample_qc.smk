@@ -234,7 +234,7 @@ rule ind_mapQ_baseQ_depth:
         runtime="2h",
     shell:
         """
-        angsd -doDepth 1 -doCounts 1 -maxDepth {params.maxdepth} \
+        angsd -doDepth 1 -doCounts 1 -maxDepth {params.maxdepth} -ref {input.ref} \
             -minMapQ {wildcards.mapq} -minQ {wildcards.baseq} {params.extra} \
             -bam {input.bamlist} -nThreads {threads} -out {params.out} &> {log}
         """

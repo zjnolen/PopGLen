@@ -9,7 +9,7 @@
 > to the config file and will be mentioned in the release notes.
 >
 > If interested in using the pipeline, feel free to check out its current
-> [documentation](https://zjnolen.github.io/PopGLen/v0.4.3/) and
+> [documentation](https://zjnolen.github.io/PopGLen/v0.4.5/) and
 > [publication](https://doi.org/10.1093/bioinformatics/btaf105).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.13384124.svg)](https://doi.org/10.5281/zenodo.13384124)
@@ -36,11 +36,11 @@ GenErode, nf-core/eager, or your own custom processing).
 ## Documentation
 
 The main documentation for the pipeline is
-[here](https://zjnolen.github.io/PopGLen/v0.4.3/), with a broad summary of
+[here](https://zjnolen.github.io/PopGLen/v0.4.5/), with a broad summary of
 features reported in this README.
 
 Included in this documentation is a
-[tutorial](https://zjnolen.github.io/PopGLen/v0.4.3/tutorial/) which you can
+[tutorial](https://zjnolen.github.io/PopGLen/v0.4.5/tutorial/) which you can
 perform to become familiar with using PopGLen.
 
 ## Features

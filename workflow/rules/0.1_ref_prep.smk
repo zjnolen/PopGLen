@@ -76,7 +76,7 @@ rule minibwa_index:
     input:
         "results/ref/{ref}/{ref}.fa",
     output:
-        idx=multiext(
+        multiext(
             "results/ref/{ref}/{ref}.fa",
             l2b=".l2b",
             mbw=".mbw",

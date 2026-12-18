@@ -18,7 +18,7 @@ on:
 
 jobs:
   formatting:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout with submodules
       uses: actions/checkout@v4
@@ -31,7 +31,7 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         VALIDATE_SNAKEMAKE_SNAKEFMT: true
   linting:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - uses: actions/checkout@v4
     - name: Linting
@@ -42,7 +42,7 @@ jobs:
         args: "--lint"
 
   run-workflow:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs:
       - linting
       - formatting

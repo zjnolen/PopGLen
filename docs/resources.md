@@ -9,7 +9,7 @@ job. The easiest way to get up and running with this workflow is to set
 `--default-resources mem_mb="XXXX * threads"` when running the Snakemake command,
 replacing `XXXX` with the RAM available per core on your HPC system in MB (in
 the case of ours, this was 6400). See the
-[profiles](https://github.com/zjnolen/PopGLen/tree/v0.4.3/profiles) in the GitHub
+[profiles](https://github.com/zjnolen/PopGLen/tree/v0.4.5/profiles) in the GitHub
 repository as an example.
 
 The default resources may not always work, your data may need more
@@ -23,7 +23,7 @@ Instead of using command line arguments to change the resources, you can also
 edit the default workflow profile or replace it using `--workflow-profile`
 (in addition to any global profiles you set with `--profile`). You can find the
 default profile to edit or use as a template in
-[profiles/default](https://github.com/zjnolen/PopGLen/tree/v0.4.3/profiles/default).
+[profiles/default](https://github.com/zjnolen/PopGLen/tree/v0.4.5/profiles/default).
 It is important to remember that for Snakemake, command line arguments take precedence
 over the workflow profile (`--workflow-profile`), which takes precedence over the
 global profile (`--profile`). So, if you plan to edit resources, do it in the command
